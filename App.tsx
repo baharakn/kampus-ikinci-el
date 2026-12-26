@@ -360,19 +360,26 @@ export default function App() {
     }
   }
 
+  
   async function requestMediaPermission(source: 'camera' | 'gallery') {
-    const perm = source === 'camera'
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert('Erişim izni gerekli', 'İzin vermelisin.', [
-        { text: 'Tamam', style: 'cancel' },
-        { text: 'Ayarları Aç', onPress: () => Linking.openSettings() },
-      ]);
-      return false;
-    }
+  if (Platform.OS === 'web') {
     return true;
   }
+
+  const perm = source === 'camera'
+    ? await ImagePicker.requestCameraPermissionsAsync()
+    : await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+  if (!perm.granted) {
+    Alert.alert('Erişim izni gerekli', 'İzin vermelisin.', [
+      { text: 'Tamam', style: 'cancel' },
+      { text: 'Ayarları Aç', onPress: () => Linking.openSettings() },
+    ]);
+    return false;
+  }
+
+  return true;
+}
 
   async function pickFromGallery() {
     const ok = await requestMediaPermission('gallery');
@@ -453,13 +460,19 @@ export default function App() {
     if (!res.canceled && res.assets[0]) setAvatarDraftUri(res.assets[0].uri);
   }
 
+  
   function openAvatarPickerMenu() {
-    Alert.alert('Profil Fotoğrafı Ekle', 'Bir kaynak seç:', [
-      { text: 'Galeriden Seç', onPress: () => void pickAvatarFromGallery() },
-      { text: 'Kamera ile Çek', onPress: () => void takeAvatarPhoto() },
-      { text: 'İptal', style: 'cancel' },
-    ]);
+  if (Platform.OS === 'web') {
+    void pickAvatarFromGallery();
+    return;
   }
+
+  Alert.alert('Profil Fotoğrafı Ekle', 'Bir kaynak seç:', [
+    { text: 'Galeriden Seç', onPress: () => void pickAvatarFromGallery() },
+    { text: 'Kamera ile Çek', onPress: () => void takeAvatarPhoto() },
+    { text: 'İptal', style: 'cancel' },
+  ]);
+}
 
   async function handleSaveProfile() {
     if (!session) return;
