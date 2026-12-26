@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Kampüs İkinci El Uygulaması",
+    "slug": "kampus-ikinci-el",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F4FB"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+  "favicon": "./assets/favicon.png",
+  "bundler": "metro",
+  "name": "Kampüs İkinci El",
+  "shortName": "Kampüs İkinci El",
+  "themeColor": "#F7F4FB",
+  "backgroundColor": "#F7F4FB",
+  "display": "standalone"
+},
+    "extra": {
+      "eas": {
+        "projectId": "bf5b23dc-79dc-41ac-8b67-80b7f3fb94b0"
+      }
+    }
+  }
+}
