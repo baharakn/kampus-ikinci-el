@@ -1516,7 +1516,22 @@ const styles = StyleSheet.create({
   lightboxCloseText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
   lightboxSlide: { width: SCREEN_WIDTH, height: SCREEN_HEIGHT * 0.78, justifyContent: 'center', alignItems: 'center' },
   lightboxImage: { width: SCREEN_WIDTH, height: SCREEN_HEIGHT * 0.74 },
-  tabBar: { flexDirection: 'row', backgroundColor: PALETTE.surface, borderTopWidth: 1, borderTopColor: PALETTE.lilacBorder, paddingHorizontal: 8, paddingVertical: 8, gap: 6 },
+  
+  
+
+tabBar: {
+  flexDirection: 'row',
+  backgroundColor: PALETTE.surface,
+  borderTopWidth: 1,
+  borderTopColor: PALETTE.lilacBorder,
+  paddingHorizontal: 8,
+  paddingTop: 8,
+  paddingBottom: 8,
+  gap: 6,
+  minHeight: 60,
+},
+
+
   tabItem: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12 },
   tabItemActive: { backgroundColor: PALETTE.lilacSoft },
   tabText: { color: PALETTE.muted, fontWeight: '600', fontSize: 13 },
